@@ -525,7 +525,7 @@
         <h3 class="checkout-title">Pénztár</h3>
         <div id="cartLines"></div>
         <div class="total-row subtotal-row"><span>Termékek</span><span id="cartSubtotal"></span></div>
-        <div class="total-row shipping-row"><span>+ Szállítás <small style="font-size:.65em;font-weight:600">(ár +20%)</small></span><span id="cartShipping">—</span></div>
+        <div class="total-row shipping-row"><span>+ Szállítás <small style="font-size:.65em;font-weight:600">(ár +40%)</small></span><span id="cartShipping">—</span></div>
         <div class="total-row grand-row"><span>Összesen</span><span id="cartTotal"></span></div>
         <p class="shop-note">Rendelés után 2 perced van visszavonni, vagy a Skip gombbal azonnal véglegesítheted. Ha kilépsz vagy bezárod az oldalt, a rendelés akkor is megmarad — csak a visszavonás gomb törli. A rendelés az admin panelben jelenik meg ezen az eszközön / böngészőben.</p>
         <button class="shop-btn primary" id="placeOrder" type="button" style="width:100%;padding:14px;font-size:1.05rem">Rendelés leadása</button>
@@ -1101,9 +1101,9 @@
   function cartTotal(){
     return round2(cartItems().reduce(function(s, it){ return s + it.p.price * it.qty; }, 0));
   }
-  /* Shipping = products subtotal plus 20% (subtotal x 1.20).
-     Example: 10 RON of products -> 12.00 RON shipping -> 22.00 RON total. */
-  function shippingFor(subtotal){ return round2(subtotal * 1.20); }
+  /* Shipping = products subtotal plus 40% (subtotal x 1.40).
+     Example: 10 RON of products -> 14.00 RON shipping -> 24.00 RON total. */
+  function shippingFor(subtotal){ return round2(subtotal * 1.40); }
   function orderTotals(o){
     var hasShipping = typeof o.shipping === "number";
     return {
@@ -1116,7 +1116,7 @@
   function totalsHtml(o){
     var t = orderTotals(o);
     return '<div class="total-row"><span>Termékek</span><span>' + money(t.subtotal) + "</span></div>" +
-      '<div class="total-row"><span>+ Szállítás (ár +20%)</span><span>' +
+      '<div class="total-row"><span>+ Szállítás (ár +40%)</span><span>' +
       (t.shipping === null ? "—" : money(t.shipping)) + "</span></div>" +
       '<div class="total-row"><span>Összesen</span><span>' + money(t.total) + "</span></div>";
   }
@@ -1131,7 +1131,7 @@
     var lines = ["Rendelés (" + who + "):"];
     o.items.forEach(function(it){ lines.push(it.qty + " × " + it.name); });
     lines.push("Termékek: " + money(t.subtotal));
-    lines.push("Szállítás (ár +20%): " + (t.shipping === null ? "—" : money(t.shipping)));
+    lines.push("Szállítás (ár +40%): " + (t.shipping === null ? "—" : money(t.shipping)));
     lines.push("Összesen: " + money(t.total));
     lines.push("Idő: " + new Date(o.createdAt).toLocaleString("hu-HU"));
     return "https://wa.me/" + KIRK_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
