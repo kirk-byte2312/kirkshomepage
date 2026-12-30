@@ -525,7 +525,6 @@
         <h3 class="checkout-title">Pénztár</h3>
         <div id="cartLines"></div>
         <div class="total-row subtotal-row"><span>Termékek</span><span id="cartSubtotal"></span></div>
-        <div class="total-row shipping-row"><span>+ Szállítás <small style="font-size:.65em;font-weight:600">(ár +35%)</small></span><span id="cartShipping">—</span></div>
         <div class="total-row grand-row"><span>Összesen</span><span id="cartTotal"></span></div>
         <p class="shop-note">Rendelés után 2 perced van visszavonni, vagy a Skip gombbal azonnal véglegesítheted. Ha kilépsz vagy bezárod az oldalt, a rendelés akkor is megmarad — csak a visszavonás gomb törli. A rendelés az admin panelben jelenik meg ezen az eszközön / böngészőben.</p>
         <button class="shop-btn primary" id="placeOrder" type="button" style="width:100%;padding:14px;font-size:1.05rem">Rendelés leadása</button>
@@ -1116,8 +1115,6 @@
   function totalsHtml(o){
     var t = orderTotals(o);
     return '<div class="total-row"><span>Termékek</span><span>' + money(t.subtotal) + "</span></div>" +
-      '<div class="total-row"><span>+ Szállítás (ár +35%)</span><span>' +
-      (t.shipping === null ? "—" : money(t.shipping)) + "</span></div>" +
       '<div class="total-row"><span>Összesen</span><span>' + money(t.total) + "</span></div>";
   }
   /* WhatsApp handoff: the static page can't send messages itself,
@@ -1131,7 +1128,6 @@
     var lines = ["Rendelés (" + who + "):"];
     o.items.forEach(function(it){ lines.push(it.qty + " × " + it.name); });
     lines.push("Termékek: " + money(t.subtotal));
-    lines.push("Szállítás (ár +35%): " + (t.shipping === null ? "—" : money(t.shipping)));
     lines.push("Összesen: " + money(t.total));
     lines.push("Idő: " + new Date(o.createdAt).toLocaleString("hu-HU"));
     return "https://wa.me/" + KIRK_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -1163,7 +1159,6 @@
     }));
     var subtotal = cartTotal(), shipping = shippingFor(subtotal);
     $("cartSubtotal").textContent = money(subtotal);
-    $("cartShipping").textContent = money(shipping);
     $("cartTotal").textContent = money(round2(subtotal + shipping));
     show("shopCheckout");
   });
